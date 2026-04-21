@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>화학 카트라이더 MVP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <canvas id="game" width="960" height="600"></canvas>
+
+        <div id="hud" class="hidden">
+            <div class="hud-row">
+                <span class="hud-label">LAP</span>
+                <span id="hud-lap">1/3</span>
+            </div>
+            <div class="hud-row">
+                <span class="hud-label">TIME</span>
+                <span id="hud-time">0.0</span>
+            </div>
+            <div class="hud-row">
+                <span class="hud-label">SPEED</span>
+                <span id="hud-speed">0</span>
+            </div>
+            <div class="hud-row">
+                <span class="hud-label">문제</span>
+                <span id="hud-score">0 / 0</span>
+            </div>
+
+            <div class="progress-block">
+                <div class="progress-label">🏎️ YOU</div>
+                <div class="progress-bar"><div id="progress-player" class="progress-fill player"></div></div>
+            </div>
+            <div class="progress-block">
+                <div class="progress-label">🤖 BOT</div>
+                <div class="progress-bar"><div id="progress-bot" class="progress-fill bot"></div></div>
+            </div>
+        </div>
+
+        <div id="menu" class="overlay">
+            <h1>🧪 화학 카트라이더</h1>
+            <p class="subtitle">몰 · 질량 · 부피 환산을 달리며 풀어라</p>
+            <div class="controls-info">
+                <div><b>↑ / W</b> 가속</div>
+                <div><b>↓ / S</b> 감속</div>
+                <div><b>← →  / A D</b> 좌우 조작</div>
+            </div>
+            <button id="start-btn" class="btn">레이스 시작 (Enter)</button>
+        </div>
+
+        <div id="popup" class="overlay hidden">
+            <div class="popup-timer-bar"><div id="popup-timer-fill"></div></div>
+            <h2 id="popup-question">문제</h2>
+            <div id="popup-choices" class="choices"></div>
+            <div id="popup-feedback" class="feedback hidden"></div>
+        </div>
+
+        <div id="finish" class="overlay hidden">
+            <h1 id="finish-title">결과</h1>
+            <div id="finish-stats" class="stats"></div>
+            <button id="retry-btn" class="btn">다시 도전 (R)</button>
+        </div>
+    </div>
+
+    <script src="js/problems.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/track.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/bot.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
